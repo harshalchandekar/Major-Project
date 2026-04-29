@@ -57,5 +57,7 @@ Thumbs.db
 *.log
 logs/
 
-# Gemini 
+# Gemini
 Gemini.md
+PLAN.md
+IMPLEMENTATION_PLAN.md

@@ -5,11 +5,19 @@ const api = axios.create({
   timeout: 30000,
 })
 
-// Request interceptor: log in dev
-api.interceptors.request.use((config) => {
+import { supabase } from './supabase'
+
+// Request interceptor: add auth token and log in dev
+api.interceptors.request.use(async (config) => {
   if (import.meta.env.DEV) {
     console.log(`[API] ${config.method?.toUpperCase()} ${config.url}`)
   }
+  
+  const { data: { session } } = await supabase.auth.getSession()
+  if (session?.access_token) {
+    config.headers.Authorization = `Bearer ${session.access_token}`
+  }
+  
   return config
 })
 

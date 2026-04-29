@@ -13,16 +13,17 @@ except Exception as e:
     supabase = None
     print(f"WARNING: Failed to initialize Supabase client: {e}")
 
-def upload_image(file_bytes: bytes, filename: str) -> str:
+def upload_image(file_bytes: bytes, filename: str, user_id: str = "anonymous") -> str:
     """
-    Uploads an image to the 'leaf-images' storage bucket.
+    Uploads an image to the 'leaf-images' storage bucket under the user's folder.
     Returns the public URL of the uploaded image.
     """
     if not supabase:
         return ""
         
     bucket_name = "leaf-images"
-    file_path = f"scans/{filename}"
+    # Group images by user_id
+    file_path = f"scans/{user_id}/{filename}"
     
     try:
         # Upload file
@@ -37,12 +38,11 @@ def upload_image(file_bytes: bytes, filename: str) -> str:
         return public_url
     except Exception as e:
         print(f"Error uploading to Supabase: {e}")
-        # Try to return a public URL format anyway in case it actually succeeded
         if SUPABASE_URL:
             return f"{SUPABASE_URL}/storage/v1/object/public/{bucket_name}/{file_path}"
         return ""
 
-def save_scan(scan_data: dict) -> dict:
+def save_scan(scan_data: dict, user_id: str = None) -> dict:
     """
     Saves scan metadata to the 'scans' table.
     """
@@ -51,6 +51,9 @@ def save_scan(scan_data: dict) -> dict:
         return scan_data
         
     try:
+        if user_id and user_id != "mock-user-id":
+            scan_data["user_id"] = user_id
+            
         data, count = supabase.table("scans").insert(scan_data).execute()
         if data and len(data[1]) > 0:
             return data[1][0]
@@ -59,7 +62,7 @@ def save_scan(scan_data: dict) -> dict:
         print(f"Error saving scan to Supabase: {e}")
         return scan_data
 
-def get_all_scans() -> list:
+def get_all_scans(user_id: str = None) -> list:
     """
     Retrieves all scans ordered by created_at descending.
     """
@@ -67,23 +70,28 @@ def get_all_scans() -> list:
         return []
         
     try:
-        response = supabase.table("scans").select("*").order("created_at", desc=True).execute()
+        query = supabase.table("scans").select("*")
+        if user_id and user_id != "mock-user-id":
+            query = query.eq("user_id", user_id)
+            
+        response = query.order("created_at", desc=True).execute()
         return response.data
     except Exception as e:
         print(f"Error fetching scans: {e}")
         return []
 
-def delete_all_scans() -> None:
+def delete_all_scans(user_id: str = None) -> None:
     """
-    Deletes all rows from 'scans' table and all files from 'leaf-images' bucket.
+    Deletes all rows from 'scans' table and all files from 'leaf-images' bucket for a specific user.
     """
     if not supabase:
         return
         
     try:
-        # 1. Get all files in the bucket
+        # 1. Get all files in the bucket for this user
         bucket_name = "leaf-images"
-        folder_path = "scans"
+        folder_path = f"scans/{user_id}" if user_id and user_id != "mock-user-id" else "scans"
+        
         list_response = supabase.storage.from_(bucket_name).list(folder_path)
         
         # Extract filenames
@@ -92,8 +100,13 @@ def delete_all_scans() -> None:
             if files_to_delete:
                 supabase.storage.from_(bucket_name).remove(files_to_delete)
                 
-        # 2. Delete all rows from table
-        # We need to provide a filter, so we delete where id is not null
-        supabase.table("scans").delete().neq("id", "00000000-0000-0000-0000-000000000000").execute()
+        # 2. Delete rows from table
+        query = supabase.table("scans").delete()
+        if user_id and user_id != "mock-user-id":
+            query = query.eq("user_id", user_id)
+        else:
+            query = query.neq("id", "00000000-0000-0000-0000-000000000000")
+            
+        query.execute()
     except Exception as e:
         print(f"Error clearing history: {e}")

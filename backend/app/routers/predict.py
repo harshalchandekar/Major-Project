@@ -1,8 +1,9 @@
 import json
 import os
 from datetime import datetime
-from fastapi import APIRouter, UploadFile, File, HTTPException
+from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
 from app.services import image_service, model_service, supabase_service
+from app.dependencies import get_current_user
 
 router = APIRouter()
 
@@ -16,18 +17,23 @@ except Exception as e:
     disease_info = {}
 
 @router.post("/predict")
-async def predict_disease(file: UploadFile = File(...)):
+async def predict_disease(
+    file: UploadFile = File(...),
+    current_user: dict = Depends(get_current_user)
+):
     # 1. Validate file type
     if file.content_type not in ["image/jpeg", "image/png", "image/webp"]:
         raise HTTPException(status_code=400, detail="Invalid file type. Upload JPG, PNG or WEBP.")
         
     try:
+        user_id = current_user.get("id", "anonymous")
+        
         # 2. Read file bytes
         file_bytes = await file.read()
         
         # 3. Generate filename and upload to Supabase
         filename = image_service.generate_filename(file.filename)
-        image_url = supabase_service.upload_image(file_bytes, filename)
+        image_url = supabase_service.upload_image(file_bytes, filename, user_id=user_id)
         
         # 4. Preprocess image
         img_array = image_service.preprocess_image(file_bytes)
@@ -64,7 +70,7 @@ async def predict_disease(file: UploadFile = File(...)):
         }
         
         # 9. Save to Supabase
-        saved_data = supabase_service.save_scan(response_data)
+        saved_data = supabase_service.save_scan(response_data, user_id=user_id)
         
         # If Supabase save failed or isn't set up, add mock ID and timestamp so frontend doesn't break
         if "id" not in saved_data:

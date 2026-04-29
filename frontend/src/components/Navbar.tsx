@@ -1,12 +1,16 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Leaf, ScanSearch, Menu, X } from 'lucide-react'
+import { Leaf, ScanSearch, Menu, X, LogIn, LogOut, User } from 'lucide-react'
+import { useAuth } from './AuthProvider'
+import { supabase } from '../lib/supabase'
+import { toast } from 'sonner'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
+  const { user } = useAuth()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -24,6 +28,15 @@ export default function Navbar() {
     { to: '/analyze', label: 'Analyze' },
     { to: '/history', label: 'History' },
   ]
+
+  const handleSignOut = async () => {
+    try {
+      await supabase.auth.signOut()
+      toast.success('Successfully signed out')
+    } catch (error) {
+      toast.error('Error signing out')
+    }
+  }
 
   return (
     <>
@@ -67,7 +80,31 @@ export default function Navbar() {
                 </Link>
               )
             })}
-            <Link to="/analyze" className="ml-3 btn-primary text-sm py-2 px-4">
+            
+            <div className="w-px h-6 bg-white/10 mx-2" />
+
+            {user ? (
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-text-muted flex items-center gap-1">
+                  <User size={14} />
+                  {user.email?.split('@')[0]}
+                </span>
+                <button
+                  onClick={handleSignOut}
+                  className="px-4 py-2 rounded-lg text-sm font-medium text-text-muted hover:text-red-400 hover:bg-white/5 transition-all flex items-center gap-1.5"
+                >
+                  <LogOut size={15} />
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <Link to="/auth" className="px-4 py-2 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary hover:bg-white/5 transition-all flex items-center gap-1.5">
+                <LogIn size={15} />
+                Sign In
+              </Link>
+            )}
+
+            <Link to="/analyze" className="ml-2 btn-primary text-sm py-2 px-4">
               <ScanSearch size={15} />
               Analyze
             </Link>
@@ -117,6 +154,33 @@ export default function Navbar() {
                   </Link>
                 )
               })}
+              
+              <div className="h-px bg-white/10 my-2" />
+              
+              {user ? (
+                <>
+                  <div className="px-4 py-2 text-sm text-text-muted flex items-center gap-2">
+                    <User size={16} className="text-accent" />
+                    {user.email}
+                  </div>
+                  <button
+                    onClick={handleSignOut}
+                    className="px-4 py-3 rounded-lg text-sm font-medium text-left text-text-muted hover:text-red-400 hover:bg-white/5 transition-all flex items-center gap-2"
+                  >
+                    <LogOut size={16} />
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/auth"
+                  className="px-4 py-3 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary hover:bg-white/5 transition-all flex items-center gap-2"
+                >
+                  <LogIn size={16} />
+                  Sign In
+                </Link>
+              )}
+
               <Link to="/analyze" className="btn-primary text-sm py-3 px-4 mt-2 justify-center">
                 <ScanSearch size={15} />
                 Analyze Now
