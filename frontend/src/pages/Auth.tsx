@@ -11,7 +11,7 @@ export default function Auth() {
   const { user, loading } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  
+
   const [isLogin, setIsLogin] = useState(true)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -60,7 +60,7 @@ export default function Auth() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 pt-24 pb-16 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center px-6 pt-24 pb-16 relative overflow-hidden bg-background">
       {/* Background glow */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"

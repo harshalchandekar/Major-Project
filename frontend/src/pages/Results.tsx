@@ -29,7 +29,7 @@ export default function Results() {
   }
 
   return (
-    <div className="min-h-screen pt-24 px-6 pb-20">
+    <div className="min-h-screen pt-24 px-6 pb-20 bg-background">
       <div className="max-w-5xl mx-auto">
         {/* Back */}
         <motion.button

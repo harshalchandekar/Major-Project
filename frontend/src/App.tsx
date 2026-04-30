@@ -24,7 +24,10 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter>
-          <div className="min-h-screen" style={{ background: '#0d0d0d' }}>
+          <div className="min-h-screen bg-background text-text-primary transition-colors duration-300 relative">
+            {/* Global Edge Glow */}
+            <div className="pointer-events-none fixed inset-0 z-[100] shadow-[inset_0_0_80px_rgba(34,197,94,0.05),inset_0_0_150px_rgba(34,197,94,0.02)]" />
+            
             <Navbar />
             <Routes>
               <Route path="/" element={<Landing />} />
@@ -33,23 +36,23 @@ function App() {
               <Route path="/results" element={<ProtectedRoute><Results /></ProtectedRoute>} />
               <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
             </Routes>
-          <Toaster
-            theme="dark"
-            position="top-right"
-            toastOptions={{
-              style: {
-                background: '#161616',
-                border: '1px solid rgba(255,255,255,0.08)',
-                color: '#f5f5f5',
-                fontFamily: 'Inter, sans-serif',
-              },
-            }}
-          />
-        </div>
-      </BrowserRouter>
-    </AuthProvider>
-  </QueryClientProvider>
-)
+            <Toaster
+              theme="dark"
+              position="top-right"
+              toastOptions={{
+                style: {
+                  background: '#161616',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  color: '#f5f5f5',
+                  fontFamily: 'Inter, sans-serif',
+                },
+              }}
+            />
+          </div>
+        </BrowserRouter>
+      </AuthProvider>
+    </QueryClientProvider>
+  )
 }
 
 export default App

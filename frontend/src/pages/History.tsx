@@ -37,7 +37,7 @@ export default function HistoryPage() {
   })
 
   return (
-    <div className="min-h-screen pt-24 px-6 pb-16">
+    <div className="min-h-screen pt-24 px-6 pb-16 bg-background">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <motion.div

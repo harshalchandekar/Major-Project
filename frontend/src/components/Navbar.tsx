@@ -23,10 +23,14 @@ export default function Navbar() {
     setMobileOpen(false)
   }, [location.pathname])
 
-  const links = [
+  const links = user ? [
     { to: '/', label: 'Home' },
     { to: '/analyze', label: 'Analyze' },
     { to: '/history', label: 'History' },
+  ] : [
+    { to: '/#how-it-works', label: 'How it works' },
+    { to: '/#why-choose-us', label: 'Why Choose Us' },
+    { to: '/#testimonials', label: 'Testimonial' },
   ]
 
   const handleSignOut = async () => {
@@ -44,12 +48,8 @@ export default function Navbar() {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4 }}
-        className="fixed top-0 left-0 right-0 z-50 px-6 py-3 transition-all duration-300"
-        style={{
-          background: scrolled || mobileOpen ? 'rgba(13,13,13,0.95)' : 'transparent',
-          backdropFilter: scrolled || mobileOpen ? 'blur(16px)' : 'none',
-          borderBottom: scrolled || mobileOpen ? '1px solid rgba(255,255,255,0.08)' : 'none',
-        }}
+        className={`fixed top-0 left-0 right-0 z-50 px-6 py-3 transition-all duration-300 ${scrolled || mobileOpen ? 'bg-background/95 backdrop-blur-md border-b border-white/10 shadow-sm' : 'bg-transparent'
+          }`}
       >
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           {/* Logo */}
@@ -65,49 +65,68 @@ export default function Navbar() {
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-1">
             {links.map(({ to, label }) => {
-              const isActive = location.pathname === to
+              const isHashLink = to.startsWith('/#')
+              const isActive = !isHashLink && location.pathname === to
+
+              if (isHashLink) {
+                return (
+                  <a
+                    key={to}
+                    href={to}
+                    className="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-text-muted hover:text-text-primary hover:bg-white/5"
+                  >
+                    {label}
+                  </a>
+                )
+              }
+
               return (
                 <Link
                   key={to}
                   to={to}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    isActive
-                      ? 'bg-accent/10 text-accent'
-                      : 'text-text-muted hover:text-text-primary hover:bg-white/5'
-                  }`}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${isActive
+                    ? 'bg-accent/10 text-accent'
+                    : 'text-text-muted hover:text-text-primary hover:bg-white/5'
+                    }`}
                 >
                   {label}
                 </Link>
               )
             })}
-            
+
             <div className="w-px h-6 bg-white/10 mx-2" />
 
             {user ? (
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-text-muted flex items-center gap-1">
-                  <User size={14} />
-                  {user.email?.split('@')[0]}
-                </span>
-                <button
-                  onClick={handleSignOut}
-                  className="px-4 py-2 rounded-lg text-sm font-medium text-text-muted hover:text-red-400 hover:bg-white/5 transition-all flex items-center gap-1.5"
-                >
-                  <LogOut size={15} />
-                  Sign Out
-                </button>
-              </div>
+              <>
+                <Link to="/analyze" className="ml-2 btn-primary text-sm py-2 px-4 mr-4">
+                  <ScanSearch size={15} />
+                  Analyze
+                </Link>
+                <div className="flex items-center gap-3 border-l border-white/10 pl-4">
+                  <span className="text-sm text-text-muted flex items-center gap-1">
+                    <User size={14} />
+                    {user.email?.split('@')[0]}
+                  </span>
+                  <button
+                    onClick={handleSignOut}
+                    className="px-4 py-2 rounded-lg text-sm font-medium text-text-muted hover:text-red-400 hover:bg-white/5 transition-all flex items-center gap-1.5"
+                  >
+                    <LogOut size={15} />
+                    Sign Out
+                  </button>
+                </div>
+              </>
             ) : (
-              <Link to="/auth" className="px-4 py-2 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary hover:bg-white/5 transition-all flex items-center gap-1.5">
-                <LogIn size={15} />
-                Sign In
-              </Link>
+              <div className="flex items-center gap-3 ml-2">
+                <Link to="/auth" className="px-4 py-2 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary hover:bg-white/5 transition-all flex items-center gap-1.5">
+                  <LogIn size={15} />
+                  Sign In
+                </Link>
+                <Link to="/auth" className="btn-primary text-sm py-2 px-4">
+                  Get Started
+                </Link>
+              </div>
             )}
-
-            <Link to="/analyze" className="ml-2 btn-primary text-sm py-2 px-4">
-              <ScanSearch size={15} />
-              Analyze
-            </Link>
           </div>
 
           {/* Mobile Hamburger */}
@@ -130,35 +149,50 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-[57px] left-0 right-0 z-40 md:hidden px-6 pb-5 pt-3"
-            style={{
-              background: 'rgba(13,13,13,0.97)',
-              backdropFilter: 'blur(16px)',
-              borderBottom: '1px solid rgba(255,255,255,0.08)',
-            }}
+            className="fixed top-[57px] left-0 right-0 z-40 md:hidden px-6 pb-5 pt-3 bg-background/95 backdrop-blur-md border-b border-white/10"
           >
             <div className="flex flex-col gap-1">
               {links.map(({ to, label }) => {
-                const isActive = location.pathname === to
+                const isHashLink = to.startsWith('/#')
+                const isActive = !isHashLink && location.pathname === to
+
+                if (isHashLink) {
+                  return (
+                    <a
+                      key={to}
+                      href={to}
+                      onClick={() => setMobileOpen(false)}
+                      className="px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 text-text-muted hover:text-text-primary hover:bg-white/5"
+                    >
+                      {label}
+                    </a>
+                  )
+                }
+
                 return (
                   <Link
                     key={to}
                     to={to}
-                    className={`px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${
-                      isActive
-                        ? 'bg-accent/10 text-accent'
-                        : 'text-text-muted hover:text-text-primary hover:bg-white/5'
-                    }`}
+                    onClick={() => setMobileOpen(false)}
+                    className={`px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${isActive
+                      ? 'bg-accent/10 text-accent'
+                      : 'text-text-muted hover:text-text-primary hover:bg-white/5'
+                      }`}
                   >
                     {label}
                   </Link>
                 )
               })}
-              
+
               <div className="h-px bg-white/10 my-2" />
-              
+
               {user ? (
                 <>
+                  <Link to="/analyze" className="btn-primary text-sm py-3 px-4 mt-2 justify-center mb-2" onClick={() => setMobileOpen(false)}>
+                    <ScanSearch size={15} />
+                    Analyze Now
+                  </Link>
+                  <div className="h-px bg-white/10 my-2" />
                   <div className="px-4 py-2 text-sm text-text-muted flex items-center gap-2">
                     <User size={16} className="text-accent" />
                     {user.email}
@@ -172,19 +206,20 @@ export default function Navbar() {
                   </button>
                 </>
               ) : (
-                <Link
-                  to="/auth"
-                  className="px-4 py-3 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary hover:bg-white/5 transition-all flex items-center gap-2"
-                >
-                  <LogIn size={16} />
-                  Sign In
-                </Link>
+                <>
+                  <Link
+                    to="/auth"
+                    onClick={() => setMobileOpen(false)}
+                    className="px-4 py-3 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary hover:bg-white/5 transition-all flex items-center gap-2"
+                  >
+                    <LogIn size={16} />
+                    Sign In
+                  </Link>
+                  <Link to="/analyze" onClick={() => setMobileOpen(false)} className="btn-primary text-sm py-3 px-4 mt-2 justify-center">
+                    Get Started
+                  </Link>
+                </>
               )}
-
-              <Link to="/analyze" className="btn-primary text-sm py-3 px-4 mt-2 justify-center">
-                <ScanSearch size={15} />
-                Analyze Now
-              </Link>
             </div>
           </motion.div>
         )}
