@@ -9,6 +9,7 @@ import Auth from './pages/Auth'
 import Analyze from './pages/Analyze'
 import Results from './pages/Results'
 import History from './pages/History'
+import BackgroundEffect from './components/BackgroundEffect'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,6 +28,8 @@ function App() {
           <div className="min-h-screen bg-background text-text-primary transition-colors duration-300 relative">
             {/* Global Edge Glow */}
             <div className="pointer-events-none fixed inset-0 z-[100] shadow-[inset_0_0_80px_rgba(34,197,94,0.05),inset_0_0_150px_rgba(34,197,94,0.02)]" />
+            
+            <BackgroundEffect />
             
             <Navbar />
             <Routes>

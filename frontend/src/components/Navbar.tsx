@@ -54,12 +54,7 @@ export default function Navbar() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(34,197,94,0.5)] transition-all duration-300">
-              <Leaf size={16} className="text-black" />
-            </div>
-            <span className="font-bold text-lg tracking-tight text-text-primary">
-              LeafScan <span className="text-accent">AI</span>
-            </span>
+            <img src="/logo.png" alt="Logo" className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
           </Link>
 
           {/* Desktop Nav Links */}
@@ -227,3 +222,21 @@ export default function Navbar() {
     </>
   )
 }
+
+
+
+// Extracted code for logo - to be used later 
+
+{/* <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(34,197,94,0.5)] transition-all duration-300">
+              <Leaf size={16} className="text-black" />
+
+            </div> */}
+// <div className='flex flex-row gap-3 items-center justify-center'>
+//   <img src="public/logo.png" alt="Logo" className='h-24 w-48' />
+{/* <h1 className="font-bold text-lg tracking-tight text-text-primary">
+                LeafScan <span className="text-accent">AI</span>
+              </h1> */}
+// </div>
+{/* <span className="font-bold text-lg tracking-tight text-text-primary">
+              LeafScan <span className="text-accent">AI</span>
+            </span> */}

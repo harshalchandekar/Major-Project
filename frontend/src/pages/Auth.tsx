@@ -60,7 +60,7 @@ export default function Auth() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 pt-24 pb-16 relative overflow-hidden bg-background">
+    <div className="min-h-screen flex items-center justify-center px-6 pt-24 pb-16 relative overflow-hidden">
       {/* Background glow */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
@@ -74,8 +74,10 @@ export default function Auth() {
       >
         <div className="glass-card p-8 sm:p-10">
           <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-4">
-              <Leaf size={28} className="text-accent" />
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              {/* <Leaf size={28} className="text-accent" /> */}
+              <img src="/logo.png" alt="Logo" className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+
             </div>
             <h1 className="text-2xl font-bold text-text-primary tracking-tight">
               {isLogin ? 'Welcome back' : 'Create an account'}

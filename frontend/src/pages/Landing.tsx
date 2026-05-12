@@ -1,21 +1,28 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Zap, Stethoscope, History, Upload, Brain, ClipboardList, CheckCircle2, Star, ShieldCheck, Activity } from 'lucide-react'
+import LeafHero from '../components/LeafHero'
+import { useState, useEffect } from 'react'
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
 }
 
-export default function Landing() {
-  return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Background Noise Texture */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none mix-blend-overlay"
-        style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }}
-      ></div>
+const ROTATING_WORDS = ["Accurately", "Efficiently", "Instantly", "Easily"];
 
+export default function Landing() {
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="min-h-screen relative overflow-hidden">
       {/* Hero */}
       <section className="relative min-h-screen flex items-center pt-24 pb-12 px-6">
         {/* Background glow */}
@@ -46,13 +53,26 @@ export default function Landing() {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-text-primary mb-6 leading-[1.1]"
               >
-                Diagnose plant diseases in{' '}
-                <span
-                  className="text-transparent bg-clip-text"
-                  style={{ backgroundImage: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)' }}
-                >
-                  seconds.
-                </span>
+                Diagnose plant diseases in seconds
+                <div className="mt-2 sm:mt-4">
+                  <span
+                    className="text-transparent bg-clip-text"
+                    style={{ backgroundImage: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)' }}
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={wordIndex}
+                        initial={{ y: 20, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ y: -20, opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="inline-block"
+                      >
+                        {ROTATING_WORDS[wordIndex]}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </div>
               </motion.h1>
 
               <motion.p
@@ -76,9 +96,9 @@ export default function Landing() {
                   Try it Free
                   <ArrowRight size={18} />
                 </Link>
-                {/* <Link to="/analyze" className="btn-secondary text-base px-8 py-4 w-full sm:w-auto justify-center rounded-xl">
-                  View Demo
-                </Link> */}
+                <a href="#how-it-works" className="btn-secondary text-base px-8 py-4 w-full sm:w-auto justify-center rounded-xl">
+                  How it works
+                </a>
               </motion.div>
 
               <motion.div
@@ -98,43 +118,15 @@ export default function Landing() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative hidden lg:block"
+              className="relative mt-8 lg:mt-0 w-full max-w-md mx-auto lg:max-w-none"
             >
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-accent/20 blur-[100px] rounded-full z-0" />
 
-              <div className="glass-card relative z-10 p-4 rounded-3xl overflow-hidden shadow-2xl">
-                <div className="relative rounded-2xl overflow-hidden group">
-                  <img
-                    src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=1000"
-                    alt="Healthy Monstera Leaf"
-                    className="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  {/* Floating Badges */}
-                  <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.8 }}
-                    className="absolute top-6 right-6 glass-card px-4 py-2 flex items-center gap-2 shadow-lg"
-                  >
-                    <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                    <span className="font-semibold text-sm">98% Accuracy</span>
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ x: -20, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 1 }}
-                    className="absolute bottom-6 left-6 glass-card px-4 py-3 flex items-center gap-3 shadow-lg"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center">
-                      <Activity size={18} className="text-accent" />
-                    </div>
-                    <div>
-                      <div className="text-xs text-text-muted">Analysis Time</div>
-                      <div className="font-bold text-sm">&lt; 2s Response</div>
-                    </div>
-                  </motion.div>
+              <div className="glass-card relative z-10 p-4 rounded-3xl shadow-2xl w-[95%] sm:w-full mx-auto">
+                <div className="relative rounded-2xl group">
+                  <div className="flex items-center justify-center h-full w-full min-h-[350px] sm:min-h-[450px] lg:min-h-[540px]">
+                    <LeafHero />
+                  </div>
                 </div>
               </div>
             </motion.div>
