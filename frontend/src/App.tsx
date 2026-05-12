@@ -10,6 +10,7 @@ import Analyze from './pages/Analyze'
 import Results from './pages/Results'
 import History from './pages/History'
 import BackgroundEffect from './components/BackgroundEffect'
+import Footer from './components/Footer'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,20 +26,23 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter>
-          <div className="min-h-screen bg-background text-text-primary transition-colors duration-300 relative">
+          <div className="min-h-screen bg-background text-text-primary transition-colors duration-300 relative flex flex-col">
             {/* Global Edge Glow */}
             <div className="pointer-events-none fixed inset-0 z-[100] shadow-[inset_0_0_80px_rgba(34,197,94,0.05),inset_0_0_150px_rgba(34,197,94,0.02)]" />
             
             <BackgroundEffect />
             
             <Navbar />
-            <Routes>
-              <Route path="/" element={<Landing />} />
-              <Route path="/auth" element={<Auth />} />
-              <Route path="/analyze" element={<ProtectedRoute><Analyze /></ProtectedRoute>} />
-              <Route path="/results" element={<ProtectedRoute><Results /></ProtectedRoute>} />
-              <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
-            </Routes>
+            <main className="flex-1 flex flex-col relative z-10">
+              <Routes>
+                <Route path="/" element={<Landing />} />
+                <Route path="/auth" element={<Auth />} />
+                <Route path="/analyze" element={<ProtectedRoute><Analyze /></ProtectedRoute>} />
+                <Route path="/results" element={<ProtectedRoute><Results /></ProtectedRoute>} />
+                <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
+              </Routes>
+            </main>
+            <Footer />
             <Toaster
               theme="dark"
               position="top-right"
