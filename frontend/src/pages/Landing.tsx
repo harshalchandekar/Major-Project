@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Zap, Stethoscope, History, Upload, Brain, ClipboardList, CheckCircle2, Star, ShieldCheck, Activity } from 'lucide-react'
+import { ArrowRight, Zap, Stethoscope, History, Upload, Brain, ClipboardList, CheckCircle2, Star, ShieldCheck } from 'lucide-react'
 import LeafHero from '../components/LeafHero'
 import { useState, useEffect } from 'react'
 

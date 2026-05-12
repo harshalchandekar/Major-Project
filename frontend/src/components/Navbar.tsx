@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Leaf, ScanSearch, Menu, X, LogIn, LogOut, User } from 'lucide-react'
+import { ScanSearch, Menu, X, LogIn, LogOut, User } from 'lucide-react'
 import { useAuth } from './AuthProvider'
 import { supabase } from '../lib/supabase'
 import { toast } from 'sonner'
