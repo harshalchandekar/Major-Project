@@ -54,7 +54,7 @@ export default function Navbar() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <img src="/logo.png" alt="Logo" className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+            <img src="/leaflogo.png" alt="Logo" className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
           </Link>
 
           {/* Desktop Nav Links */}
@@ -113,11 +113,11 @@ export default function Navbar() {
               </>
             ) : (
               <div className="flex items-center gap-3 ml-2">
-                <Link to="/auth" className="px-4 py-2 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary hover:bg-white/5 transition-all flex items-center gap-1.5">
+                <Link to="/auth" state={{ mode: 'signin' }} className="px-4 py-2 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary hover:bg-white/5 transition-all flex items-center gap-1.5">
                   <LogIn size={15} />
                   Sign In
                 </Link>
-                <Link to="/auth" className="btn-primary text-sm py-2 px-4">
+                <Link to="/auth" state={{ mode: 'signup' }} className="btn-primary text-sm py-2 px-4">
                   Get Started
                 </Link>
               </div>
@@ -204,13 +204,14 @@ export default function Navbar() {
                 <>
                   <Link
                     to="/auth"
+                    state={{ mode: 'signin' }}
                     onClick={() => setMobileOpen(false)}
                     className="px-4 py-3 rounded-lg text-sm font-medium text-text-muted hover:text-text-primary hover:bg-white/5 transition-all flex items-center gap-2"
                   >
                     <LogIn size={16} />
                     Sign In
                   </Link>
-                  <Link to="/analyze" onClick={() => setMobileOpen(false)} className="btn-primary text-sm py-3 px-4 mt-2 justify-center">
+                  <Link to="/auth" state={{ mode: 'signup' }} onClick={() => setMobileOpen(false)} className="btn-primary text-sm py-3 px-4 mt-2 justify-center">
                     Get Started
                   </Link>
                 </>

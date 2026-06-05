@@ -71,9 +71,9 @@ export default function Analyze() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10"
         >
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-5">
+          <div className="inline-flex items-center justify-center mb-5">
             {/* <Leaf size={26} className="text-accent" /> */}
-            <img src="/logo.png" alt="Logo" className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+            <img src="/leaflogo.png" alt="Logo" className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-text-primary mb-3">Analyze a Plant</h1>
           <p className="text-text-muted">Upload a clear photo of the affected leaf to get an instant diagnosis</p>

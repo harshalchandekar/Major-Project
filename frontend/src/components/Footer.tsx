@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-2 group mb-4">
-              <img src="/logo.png" alt="Logo" className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+              <img src="/leaflogo.png" alt="Logo" className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
             </Link>
             <p className="text-text-muted text-sm max-w-sm mt-4">
               Empowering farmers and plant enthusiasts with AI-driven disease recognition. Instantly and accurately diagnose plant health.
@@ -30,7 +30,7 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        
+
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-text-muted">
             © {new Date().getFullYear()} LeafScan AI. All rights reserved.

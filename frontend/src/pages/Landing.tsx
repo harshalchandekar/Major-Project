@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Zap, Stethoscope, History, Upload, Brain, ClipboardList, CheckCircle2, Star, ShieldCheck } from 'lucide-react'
 import LeafHero from '../components/LeafHero'
 import { useState, useEffect } from 'react'
+import { useAuth } from '../components/AuthProvider'
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -12,6 +13,7 @@ const fadeUp = {
 const ROTATING_WORDS = ["Accurately", "Efficiently", "Instantly", "Easily"];
 
 export default function Landing() {
+  const { user } = useAuth()
   const [wordIndex, setWordIndex] = useState(0);
 
   useEffect(() => {
@@ -92,7 +94,7 @@ export default function Landing() {
                 transition={{ duration: 0.5, delay: 0.3 }}
                 className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start"
               >
-                <Link to="/analyze" id="cta-analyze-btn" className="btn-primary text-base px-8 py-4 w-full sm:w-auto justify-center rounded-xl shadow-[0_8px_30px_rgba(34,197,94,0.2)] hover:shadow-[0_8px_30px_rgba(34,197,94,0.4)]">
+                <Link to={user ? "/analyze" : "/auth"} state={user ? undefined : { mode: 'signup' }} id="cta-analyze-btn" className="btn-primary text-base px-8 py-4 w-full sm:w-auto justify-center rounded-xl shadow-[0_8px_30px_rgba(34,197,94,0.2)] hover:shadow-[0_8px_30px_rgba(34,197,94,0.4)]">
                   Try it Free
                   <ArrowRight size={18} />
                 </Link>
@@ -243,7 +245,7 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mt-20"
           >
-            <Link to="/analyze" className="btn-primary px-10 py-4 text-lg rounded-xl shadow-[0_8px_30px_rgba(34,197,94,0.2)]">
+            <Link to={user ? "/analyze" : "/auth"} state={user ? undefined : { mode: 'signup' }} className="btn-primary px-10 py-4 text-lg rounded-xl shadow-[0_8px_30px_rgba(34,197,94,0.2)]">
               Start Analyzing <ArrowRight size={18} />
             </Link>
           </motion.div>

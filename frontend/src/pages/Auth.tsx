@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Navigate, useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -12,10 +12,21 @@ export default function Auth() {
   const navigate = useNavigate()
   const location = useLocation()
 
-  const [isLogin, setIsLogin] = useState(true)
+  const [isLogin, setIsLogin] = useState(() => {
+    return location.state?.mode !== 'signup'
+  })
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Sync mode if location.state changes (e.g. clicking header links while on auth page)
+  useEffect(() => {
+    if (location.state?.mode === 'signup') {
+      setIsLogin(false)
+    } else if (location.state?.mode === 'signin') {
+      setIsLogin(true)
+    }
+  }, [location.state])
 
   // Redirect to original page or home if already logged in
   const from = location.state?.from?.pathname || '/'
@@ -74,10 +85,9 @@ export default function Auth() {
       >
         <div className="glass-card p-8 sm:p-10">
           <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div className="flex items-center justify-center mx-auto mb-4">
               {/* <Leaf size={28} className="text-accent" /> */}
-              <img src="/logo.png" alt="Logo" className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
-
+              <img src="/leaflogo.png" alt="Logo" className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
             </div>
             <h1 className="text-2xl font-bold text-text-primary tracking-tight">
               {isLogin ? 'Welcome back' : 'Create an account'}
