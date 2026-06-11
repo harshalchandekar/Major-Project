@@ -10,10 +10,13 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     Raises 401 Unauthorized if the token is invalid or missing.
     """
     if not supabase:
-        # If Supabase is not configured, we allow requests to pass with a mock user
-        # so local testing without auth still works if desired.
-        print("WARNING: Supabase not configured. Allowing unauthenticated request.")
-        return {"id": "mock-user-id", "email": "mock@example.com"}
+        # Supabase not configured — fail closed (never allow unauthenticated requests).
+        # Security: do NOT return a mock user; that would bypass all access controls.
+        raise HTTPException(
+            status_code=503,
+            detail="Authentication service unavailable. Please try again later.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
 
     try:
         # Verify the JWT and get the user

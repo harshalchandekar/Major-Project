@@ -28,6 +28,8 @@ saved_model/
 .env
 .env.local
 .env.*.local
+.env.production
+.env.production.local
 
 # Node
 node_modules/

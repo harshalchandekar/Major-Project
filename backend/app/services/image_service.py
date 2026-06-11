@@ -43,11 +43,27 @@ def preprocess_image(file_bytes: bytes) -> np.ndarray:
     return img_array
 
 
+import re
+import os
+
 def generate_filename(original_filename: str) -> str:
     """
-    Generates a unique filename using a timestamp.
+    Generates a unique, sanitized filename using a timestamp prefix.
+
+    Hardened against path traversal (Finding #8):
+      1. os.path.basename() strips any directory component (e.g. '../../etc/')
+      2. re.sub keeps only [a-zA-Z0-9._-]; slashes and null bytes become '_'
+      3. Consecutive dots (e.g. '..') are collapsed to a single '_'
+      4. The result is capped at 50 characters
     """
     timestamp = int(time.time())
-    # Sanitize original filename (basic)
-    safe_name = original_filename.replace(" ", "_").lower()
+    # Step 1: take only the leaf filename, discarding any directory prefix
+    basename = os.path.basename(original_filename.replace("\\", "/"))
+    # Step 2: allow only safe characters
+    safe_name = re.sub(r"[^a-zA-Z0-9._-]", "_", basename)
+    # Step 3: collapse '..' sequences into a single underscore
+    safe_name = re.sub(r"\.{2,}", "_", safe_name)
+    # Step 4: cap length and lowercase
+    safe_name = safe_name[:50].lower()
     return f"scan_{timestamp}_{safe_name}"
+
